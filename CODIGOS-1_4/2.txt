@@ -1,0 +1,12 @@
+abstract class Vendedor {
+    String nome;
+    double vendas;
+    public abstract double calcularComissao();
+}
+
+class Senior extends Vendedor {
+    public double calcularComissao() {
+        double bonus = vendas > 10000 ? 500 : 0;
+        return (vendas * 0.08) + bonus;
+    }
+}

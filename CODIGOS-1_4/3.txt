@@ -1,0 +1,14 @@
+import java.util.Scanner;
+public class Pergunta3 {
+public static void main(String[] args) {
+Scanner teclado = new Scanner(System.in);
+System.out.println("=== Divisão de dois números ==");
+System.out.print("Informe o penúltimo numero do seu celular: ");
+int x = teclado.nextInt();
+System.out.print("Informe o ultimo digito do seu celular: ");
+int y = teclado.nextInt();
+double r = (x / y);
+System.out.println("O resultado da divisão é " + r);
+teclado.close();
+}
+}

@@ -1,0 +1,23 @@
+// Classe Base
+abstract class Professor {
+    String nome;
+    public Professor(String nome) { this.nome = nome; }
+    public abstract double calcularPagamento();
+}
+
+// Subclasses
+class Horista extends Professor {
+    int horas; // Max 160
+    public Horista(String n, int h) { super(n); this.horas = Math.min(h, 160); }
+    public double calcularPagamento() { return horas * 85.0; }
+}
+
+class DedicacaoExclusiva extends Professor {
+    String titulacao; // MESTRE ou DOUTOR
+    public DedicacaoExclusiva(String n, String t) { super(n); this.titulacao = t; }
+    public double calcularPagamento() {
+        double adicional = titulacao.equals("DOUTOR") || titulacao.equals("MESTRE") ? 1500 : 0;
+        return 8000 + adicional;
+    }
+}
+// ... (Pesquisador segue lógica similar)

@@ -1,0 +1,63 @@
+public class Pergunta4Matriz {
+
+    /**
+     * Recebe três "matrizes" double de tamanho 3x1 (ou seja double[3][1]),
+     * calcula a - b e armazena o resultado em c.
+     *
+     * Lança IllegalArgumentException se qualquer matriz for null ou não tiver dimensão 3x1.
+     */
+    public static void subtrair(double[][] a, double[][] b, double[][] c) {
+        // 1. Validação de Nulos (Programação Defensiva)
+        if (a == null || b == null || c == null) {
+            throw new IllegalArgumentException("Nenhuma matriz pode ser null.");
+        }
+        
+        // 2. Validação de Dimensão (Regra de Negócio)
+        if (!is3x1(a) || !is3x1(b) || !is3x1(c)) {
+            throw new IllegalArgumentException("Todas as matrizes devem ter dimensão 3x1 (double[3][1]).");
+        }
+        
+        // 3. A Lógica da Subtração
+        for (int i = 0; i < 3; i++) {
+            c[i][0] = a[i][0] - b[i][0];
+        }
+    }
+
+    // Helper para checar se matriz tem 3 linhas e 1 coluna
+    private static boolean is3x1(double[][] m) {
+        if (m.length != 3) return false; // Checa linhas
+        for (int i = 0; i < 3; i++) {
+            // Checa se a linha existe e se tem apenas 1 coluna
+            if (m[i] == null || m[i].length != 1) return false;
+        }
+        return true;
+    }
+
+    // Imprime matriz 3x1 de forma legível
+    private static String matrizToString(double[][] m) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+        for (int i = 0; i < m.length; i++) {
+            sb.append(m[i][0]);
+            if (i < m.length - 1) sb.append(", ");
+        }
+        sb.append("] (3x1)");
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        // Exemplo usando matrizes 3x1
+        double[][] a = { {5.0}, {10.5}, {4.3} }; // 3x1
+        double[][] b = { {2.0}, {3.5}, {1.3} };  // 3x1
+        double[][] c = { {0.0}, {0.0}, {0.0} };  // Variável para guardar o resultado
+
+        try {
+            subtrair(a, b, c);
+            System.out.println("Matriz a: " + matrizToString(a));
+            System.out.println("Matriz b: " + matrizToString(b));
+            System.out.println("Resultado c (a - b): " + matrizToString(c));
+        } catch (IllegalArgumentException iae) {
+            System.err.println("Erro: " + iae.getMessage());
+        }
+    }
+}
